@@ -1,0 +1,78 @@
+/* ===== COLORS (edit here) ===== */
+:root{
+  --navy:#14213d;--gold:#f2c14e;--page:#fdf8ec;--ink:#1b2430;--green:#1a7f1a;
+  --card:#ffffff;--th:#add8e6;--err:#c0314f;
+  --bg-home:#fdf8ec;--bg-experience:#eaf6ee;--bg-contacts:#f3eefc;--bg-hobbies:#add8e6;
+  --heading:#14213d;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#e8ecf3;--card:#1e2740;--th:#2c4a63;--heading:#f2c14e;--green:#6fd16f;--err:#ff8da1;
+    --bg-home:#10141f;--bg-experience:#0f1c17;--bg-contacts:#1a1528;--bg-hobbies:#12232c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e8ecf3;--card:#1e2740;--th:#2c4a63;--heading:#f2c14e;--green:#6fd16f;--err:#ff8da1;
+  --bg-home:#10141f;--bg-experience:#0f1c17;--bg-contacts:#1a1528;--bg-hobbies:#12232c;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg-home)}
+body.home{background:var(--bg-home)}
+body.experience{background:var(--bg-experience)}
+body.contacts{background:var(--bg-contacts)}
+body.hobbies{background:var(--bg-hobbies)}
+
+.menu{background:var(--navy);text-align:center;padding:.4rem 0}
+.menu a{display:inline-block;color:#fff;text-decoration:none;font:bold 1rem Arial,sans-serif;padding:.7rem 1.4rem;cursor:pointer}
+.menu a:hover,.menu a.current{background:var(--gold);color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.namebar{overflow:hidden;background:var(--card);border-bottom:4px solid var(--gold);white-space:nowrap}
+.namebar h1{display:inline-block;margin:0;padding:.3rem 0;font:bold 48px Arial,sans-serif;color:var(--heading);animation:ltr 12s linear infinite}
+@keyframes ltr{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@media (prefers-reduced-motion:reduce){.namebar h1{animation:none}}
+
+main{max-width:860px;margin:0 auto;padding:2rem 1.25rem;min-height:60vh}
+section[hidden]{display:none}
+h2,h3{font-family:Arial,sans-serif;color:var(--heading)}
+h2{margin-top:0}
+.photo{display:block;float:left;width:170px;height:200px;object-fit:cover;border:4px solid var(--gold);margin:0 1.5rem .5rem 0;background:#cfd8e3}
+hr{clear:both;border:0;border-top:2px solid var(--gold);margin:1.5rem 0}
+main p{margin:0 0 1.4rem}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+table,th,td{border:1px solid var(--green)}
+th{background:var(--th);color:var(--ink);text-align:left;padding:.7rem}
+td{padding:.7rem;vertical-align:top}
+.contact-list{list-style:none;padding:0}
+.contact-list li{margin:.5rem 0}
+
+.btn{display:inline-block;background:#0a7f0a;color:#fff;border:0;border-radius:4px;font:bold 15px Arial,sans-serif;padding:.6rem 1.1rem;margin:.2rem .3rem .2rem 0;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.18)}
+.btn.alt{background:var(--navy)}
+.btn.danger{background:#8a1538}
+.btn.small{font-size:13px;padding:.4rem .8rem}
+.cta{margin-top:1.6rem}
+#copyStatus{font:bold 13px Arial,sans-serif;color:var(--green);margin-left:.4rem}
+
+form{border:2px solid #1e9be9;background:var(--card);padding:1rem 1.2rem;max-width:620px;font-family:Arial,sans-serif;font-size:14px}
+form label{display:block;color:#8a1538;font-weight:bold;margin:.8rem 0 .2rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) form label{color:#ff9db3}}
+form input[type=text],form input[type=email]{width:300px;max-width:100%;border:1px solid var(--err);padding:.4rem;font-size:15px;background:#fff;color:#111}
+form textarea{width:100%;max-width:420px;height:150px;border:1px solid var(--err);padding:.4rem;font-size:15px;background:#fff;color:#111}
+form .copy{font-weight:normal;margin-top:1rem}
+form input.invalid,form textarea.invalid{border:2px solid var(--err);background:#fff0f3}
+#formStatus{margin:.8rem 0 0;font-weight:bold}
+#formStatus.error{color:var(--err)}
+#formStatus.ok{color:var(--green)}
+
+footer{background:var(--card);border-top:4px solid var(--gold);text-align:center;padding-bottom:1rem}
+footer p{margin:.4rem 0}
+footer .copy-right{color:var(--green);font-weight:bold;font-family:Arial,sans-serif}
+@media(max-width:600px){.namebar h1{font-size:36px}.photo{float:none;margin:0 auto 1rem}.menu a{padding:.6rem .8rem;font-size:.9rem}}
